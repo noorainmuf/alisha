@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloura | Fashion Store</title>
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================== */
+        .top-bar {
+            background: #242424;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+        .navbar {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #a45d53;
+        }
+
+        .logo span {
+            color: #222;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b76e61;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 21px;
+        }
+
+        .nav-icons a:hover {
+            color: #b76e61;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+        .hero {
+            min-height: 600px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(20,20,20,0.60),
+                    rgba(20,20,20,0.10)
+                ),
+                url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85");
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding: 0 9%;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 550px;
+        }
+
+        .hero-content .small-text {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 68px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            color: #f3f3f3;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 32px;
+            background: #b76e61;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #8f5147;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           FEATURES
+        ========================== */
+        .features {
+            padding: 35px 7%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            background: #faf7f5;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+        }
+
+        .feature h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .feature p {
+            color: #777;
+            font-size: 12px;
+        }
+
+        /* =========================
+           SECTION GENERAL
+        ========================== */
+        .section {
+            padding: 85px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #b76e61;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CATEGORIES
+        ========================== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            height: 420px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 35px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,0.75));
+        }
+
+        .category-info h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .category-info a {
+            font-size: 13px;
+            border-bottom: 1px solid white;
+            padding-bottom: 4px;
+        }
+
+        /* =========================
+           PRODUCT GRID
+        ========================== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+            background: #f4f0ec;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .sale-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #b76e61;
+            color: white;
+            padding: 7px 12px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .new-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #222;
+            color: white;
+            padding: 7px 12px;
+            font-size: 11px;
+        }
+
+        .product-info {
+            padding: 18px 5px;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: 600;
+            color: #b76e61;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 8px;
+            font-weight: 400;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #222;
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #b76e61;
+        }
+
+        /* =========================
+           MID BANNER
+        ========================== */
+        .promo-banner {
+            min-height: 430px;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.25),
+                    rgba(0,0,0,0.25)
+                ),
+                url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85");
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .promo-content span {
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .promo-content h2 {
+            font-size: 55px;
+            margin: 20px 0;
+        }
+
+        .promo-content p {
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .white-btn {
+            display: inline-block;
+            background: white;
+            color: #222;
+            padding: 15px 35px;
+            transition: 0.3s;
+        }
+
+        .white-btn:hover {
+            background: #b76e61;
+            color: white;
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================== */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-content span {
+            color: #b76e61;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .about-content h2 {
+            font-size: 42px;
+            margin: 20px 0;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            font-size: 15px;
+            color: #777;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-points {
+            margin: 25px 0;
+            list-style: none;
+        }
+
+        .about-points li {
+            margin: 15px 0;
+            font-size: 15px;
+        }
+
+        .about-points li::before {
+            content: "✓ ";
+            color: #b76e61;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* =========================
+           TESTIMONIALS
+        ========================== */
+        .testimonial-section {
+            background: #faf7f5;
+            padding: 80px 7%;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .stars {
+            color: #d4a373;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-card h4 {
+            font-size: 15px;
+        }
+
+        .testimonial-card small {
+            color: #999;
+        }
+
+        /* =========================
+           NEWSLETTER
+        ========================== */
+        .newsletter {
+            background: #292929;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 16px;
+            outline: none;
+            border: none;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            background: #b76e61;
+            color: white;
+            padding: 0 25px;
+            transition: 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #8f5147;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+        .footer {
+            background: #171717;
+            color: white;
+            padding: 65px 7% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 22px;
+            font-size: 18px;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 14px;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .footer-col ul li a {
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #b76e61;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #b76e61;
+            border-color: #b76e61;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+        @media (max-width: 1000px) {
+
+            .navbar {
+                padding: 20px 4%;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .hero-content h1 {
+                font-size: 55px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 30px;
+            }
+
+            .about-section {
+                gap: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .top-bar {
+                font-size: 11px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-icons {
+                display: none;
+            }
+
+            .hero {
+                min-height: 480px;
+                padding: 0 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 43px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 60px 5%;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                height: 380px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .product-info h3 {
+                font-size: 14px;
+            }
+
+            .promo-content h2 {
+                font-size: 38px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 350px;
+            }
+
+            .about-content h2 {
+                font-size: 32px;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter h2 {
+                font-size: 28px;
+            }
+
+            .newsletter-form {
+                height: 48px;
+            }
+
+            .newsletter-form input {
+                width: 50%;
+                min-width: 0;
+                padding: 10px;
+            }
+
+            .newsletter-form button {
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .product-image {
+                height: 210px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        FREE SHIPPING ON ORDERS OVER Rs. 5,000 | NEW COLLECTION IS HERE
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">VELOURA<span>.</span></a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#categories">CATEGORIES</a></li>
+                <li><a href="#shop">SHOP</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <a href="#">⌕</a>
+            <a href="#">♡</a>
+            <a href="#">🛍</a>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="small-text">NEW SEASON COLLECTION</div>
+
+            <h1>Style That<br>Speaks You.</h1>
+
+            <p>
+                Discover the latest fashion trends designed for your lifestyle.
+                Express yourself with timeless styles and elegant looks.
+            </p>
+
+            <a href="#shop" class="btn">SHOP NOW →</a>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <div>
+                <h4>Free Shipping</h4>
+                <p>On orders over Rs. 5,000</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">♧</div>
+            <div>
+                <h4>Premium Quality</h4>
+                <p>Carefully selected fabrics</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">↺</div>
+            <div>
+                <h4>Easy Returns</h4>
+                <p>Simple return process</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">♡</div>
+            <div>
+                <h4>Customer Support</h4>
+                <p>We're here to help</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+
+        <div class="section-heading">
+            <span>EXPLORE OUR COLLECTION</span>
+            <h2>Shop By Category</h2>
+            <p>Find the perfect style for every occasion.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Women's fashion">
+                <div class="category-info">
+                    <h3>Women's Wear</h3>
+                    <a href="#shop">SHOP COLLECTION</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" alt="Fashion collection">
+                <div class="category-info">
+                    <h3>New Arrivals</h3>
+                    <a href="#shop">SHOP COLLECTION</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85" alt="Casual fashion">
+                <div class="category-info">
+                    <h3>Casual Wear</h3>
+                    <a href="#shop">SHOP COLLECTION</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="shop">
+
+        <div class="section-heading">
+            <span>OUR BEST SELLERS</span>
+            <h2>Trending Products</h2>
+            <p>Fashion favorites selected just for you.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="sale-tag">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85" alt="Elegant outfit">
+                </div>
+                <div class="product-info">
+                    <h3>Elegant Summer Dress</h3>
+                    <p>Women Collection</p>
+                    <div class="price">
+                        Rs. 3,499
+                        <span class="old-price">Rs. 4,500</span>
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="new-tag">NEW</span>
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85" alt="Casual outfit">
+                </div>
+                <div class="product-info">
+                    <h3>Casual Everyday Outfit</h3>
+                    <p>Casual Collection</p>
+                    <div class="price">
+                        Rs. 2,850
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="sale-tag">20% OFF</span>
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Fashion outfit">
+                </div>
+                <div class="product-info">
+                    <h3>Classic Fashion Wear</h3>
+                    <p>Premium Collection</p>
+                    <div class="price">
+                        Rs. 4,200
+                        <span class="old-price">Rs. 5,250</span>
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85" alt="Stylish clothes">
+                </div>
+                <div class="product-info">
+                    <h3>Modern Street Style</h3>
+                    <p>Streetwear Collection</p>
+                    <div class="price">
+                        Rs. 3,100
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="new-tag">NEW</span>
+                    <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=85" alt="Fashion clothing">
+                </div>
+                <div class="product-info">
+                    <h3>Soft Beige Outfit</h3>
+                    <p>Minimal Collection</p>
+                    <div class="price">
+                        Rs. 3,750
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Fashion dress">
+                </div>
+                <div class="product-info">
+                    <h3>Premium Chic Dress</h3>
+                    <p>Premium Collection</p>
+                    <div class="price">
+                        Rs. 5,200
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 7 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="sale-tag">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85" alt="Women's outfit">
+                </div>
+                <div class="product-info">
+                    <h3>Fashion Statement Dress</h3>
+                    <p>Special Occasion</p>
+                    <div class="price">
+                        Rs. 4,650
+                        <span class="old-price">Rs. 5,500</span>
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 8 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Modern fashion">
+                </div>
+                <div class="product-info">
+                    <h3>Weekend Fashion</h3>
+                    <p>Daily Wear Collection</p>
+                    <div class="price">
+                        Rs. 2,999
+                    </div>
+                    <button class="cart-btn">ADD TO CART +</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROMOTION BANNER -->
+    <section class="promo-banner">
+
+        <div class="promo-content">
+            <span>LIMITED TIME OFFER</span>
+            <h2>Up To 40% OFF</h2>
+            <p>On selected styles from our latest collection.</p>
+            <a href="#shop" class="white-btn">EXPLORE SALE</a>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+
+        <div class="about-section">
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Veloura fashion">
+            </div>
+
+            <div class="about-content">
+                <span>OUR STORY</span>
+
+                <h2>Fashion Is More Than Just Clothes.</h2>
+
+                <p>
+                    Welcome to Veloura, where style meets comfort.
+                    We believe every outfit tells a story and every
+                    person deserves to feel confident in what they wear.
+                </p>
+
+                <p>
+                    Our collection is carefully selected to bring you
+                    modern fashion, timeless designs, and beautiful
+                    quality at affordable prices.
+                </p>
+
+                <ul class="about-points">
+                    <li>Stylish & Modern Designs</li>
+                    <li>Quality Fabrics</li>
+                    <li>Affordable Fashion</li>
+                    <li>Customer Satisfaction</li>
+                </ul>
+
+                <a href="#shop" class="btn">DISCOVER MORE</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial-section">
+
+        <div class="section-heading">
+            <span>HAPPY CUSTOMERS</span>
+            <h2>What People Say</h2>
+            <p>Our customers are the heart of our brand.</p>
+        </div>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "The quality of the clothes is amazing!
+                    The design is beautiful and the fabric is
+                    so comfortable. Definitely ordering again."
+                </p>
+                <h4>Sarah Ahmed</h4>
+                <small>Verified Customer</small>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "I absolutely love the collection.
+                    The colors and designs are elegant.
+                    The delivery experience was also great."
+                </p>
+                <h4>Ayesha Khan</h4>
+                <small>Verified Customer</small>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Beautiful clothes at reasonable prices.
+                    I found exactly what I was looking for.
+                    The website is also easy to use."
+                </p>
+                <h4>Hira Malik</h4>
+                <small>Verified Customer</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+
+        <h2>Join Our Fashion Community</h2>
+
+        <p>
+            Subscribe to our newsletter and be the first to know
+            about new arrivals, special offers, and exclusive deals.
+        </p>
+
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email address">
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+                <h3 class="logo">VELOURA<span>.</span></h3>
+
+                <p>
+                    Your destination for modern, elegant,
+                    and affordable fashion. Discover your style
+                    and make every day beautiful.
+                </p>
+
+                <div class="social-links">
+                    <a href="#">f</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">◎</a>
+                    <a href="#">▶</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Return & Exchange</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQs</a></li>
+            </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>📍 Lahore, Pakistan</li>
+                    <li>📞 +92 300 1234567</li>
+                    <li>✉ info@veloura.com</li>
+                    <li>🕒 Mon - Sat: 9AM - 6PM</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Veloura Fashion. All Rights Reserved.</p>
+            <p>Designed with ♡ for Fashion Lovers</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
